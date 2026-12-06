@@ -1,0 +1,6 @@
+{
+  "name": "Pay with Pi - Pioneer Gateway",
+  "description": "A Pi Network themed portal providing seamless, high-speed loading and gateway access to Pay with Pi with verified pioneer security tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
