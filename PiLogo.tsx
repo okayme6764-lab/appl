@@ -32,11 +32,10 @@ export const PiLogo: React.FC<PiLogoProps> = ({
         <div className="absolute -inset-4 rounded-full border border-purple-500/15 border-dotted animate-reverse-spin-slow pointer-events-none" />
       )}
 
-      <div className="relative w-full h-full rounded-full bg-gradient-to-br from-[#2a114f] via-[#1a0b33] to-[#0d051c] border border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.25)] flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-full rounded-full border border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.25)] flex items-center justify-center overflow-hidden">
         <img
           src="/paywithpi.png"
-          alt=""
-          aria-hidden="true"
+          alt="Pay with Pi"
           draggable={false}
           className="w-full h-full rounded-full object-contain"
         />
