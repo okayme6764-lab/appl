@@ -51,6 +51,12 @@ jobs:
       - name: Add Android
         run: npx cap add android
 
+      - name: Generate Android launcher icons
+        run: |
+          mkdir -p assets
+          cp paywithpi.png assets/icon.png
+          npx --yes --package=@capacitor/assets capacitor-assets generate --android
+      
       - name: Sync Android
         run: npx cap sync android
 
