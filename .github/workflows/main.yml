@@ -1,4 +1,4 @@
-name: Build Pay with Pi Android APK
+name: Build Pay with Pi APK
 
 on:
   workflow_dispatch:
@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,20 +28,30 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Restore project folders
+        run: |
+          mkdir -p src/components src/utils
+          mv App.tsx src/
+          mv main.tsx src/
+          mv index.css src/
+          mv LoadingExperience.tsx PayPortalFrame.tsx PioneerToolsDrawer.tsx PiLogo.tsx PortalHeader.tsx src/components/
+          mv audio.ts gateway.ts gateway.test.ts src/utils/
+
       - name: Install dependencies
         run: npm install
 
-      - name: Build application
+      - name: Build web application
         run: npm run build
 
-      - name: Prepare Android
-        run: |
-          npx cap add android
-          npx cap sync android
+      - name: Add Android
+        run: npx cap add android
 
-      - name: Generate APK
-        working-directory: android
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Build APK
         run: |
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
